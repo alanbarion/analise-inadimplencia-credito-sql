@@ -1,0 +1,18 @@
+-- 05 - INADIMPLÊNCIA POR GRAU DE CRÉDITO (LOAN GRADE)
+-- =====================================================================
+-- Objetivo: validar se o grau de crédito atribuído ao empréstimo
+-- (de A a G) realmente reflete o risco de inadimplência.
+-- =====================================================================
+
+SELECT
+  loan_grade,
+  COUNT(*) AS total,
+  SUM(loan_status) AS inadimplentes
+FROM `analise-credito.credito_risco.emprestimos`
+GROUP BY loan_grade
+ORDER BY loan_grade;
+
+-- Principais achados:
+-- O padrão é consistente: quanto pior o grau de crédito (A -> G),
+-- maior a proporção de inadimplentes. O grau G chega a quase 100%
+-- de inadimplência (63 de 64 registros).
