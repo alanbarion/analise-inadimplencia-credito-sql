@@ -1,0 +1,23 @@
+-- 06 - INADIMPLÊNCIA POR FAIXA DE RENDA (CASE WHEN)
+-- =====================================================================
+-- Objetivo: segmentar os clientes em faixas de renda usando CASE WHEN
+-- e analisar como a inadimplência se comporta em cada faixa.
+-- =====================================================================
+
+SELECT
+  CASE
+    WHEN person_income < 20000 THEN '1 - Baixa (< 20k)'
+    WHEN person_income < 50000 THEN '2 - Media (20k-50k)'
+    WHEN person_income < 100000 THEN '3 - Alta (50k-100k)'
+    ELSE '4 - Muito Alta (> 100k)'
+  END AS faixa_renda,
+  COUNT(*) AS total,
+  SUM(loan_status) AS inadimplentes
+FROM `analise-credito.credito_risco.emprestimos`
+GROUP BY faixa_renda
+ORDER BY faixa_renda;
+
+-- Principais achados:
+-- A faixa de renda baixa (< 20k) é a mais crítica, com mais de 80%
+-- dos contratos em inadimplência. A taxa cai de forma consistente
+-- conforme a renda aumenta.
