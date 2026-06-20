@@ -1,0 +1,31 @@
+-- 07 - INADIMPLÊNCIA NOS PERFIS DE MAIOR RISCO (CTE)
+-- =====================================================================
+-- Objetivo: cruzar grau de crédito (loan_grade) e finalidade do
+-- empréstimo (loan_intent) para entender, dentro dos clientes de
+-- maior risco (graus D, E, F, G), quais finalidades concentram
+-- mais inadimplência.
+-- =====================================================================
+
+WITH base AS (
+  SELECT
+    loan_grade,
+    loan_intent,
+    COUNT(*) AS total,
+    SUM(loan_status) AS inadimplentes
+  FROM `analise-credito.credito_risco.emprestimos`
+  GROUP BY loan_grade, loan_intent
+)
+
+SELECT
+  loan_grade,
+  loan_intent,
+  total,
+  inadimplentes
+FROM base
+WHERE loan_grade IN ("D", "E", "F", "G")
+ORDER BY loan_grade, inadimplentes DESC;
+
+-- Principais achados:
+-- Nos graus de maior risco (D, E, F, G), MEDICAL e DEBTCONSOLIDATION
+-- seguem entre as finalidades com mais inadimplência, reforçando que
+-- a finalidade do crédito é um fator de risco relevante por si só.
