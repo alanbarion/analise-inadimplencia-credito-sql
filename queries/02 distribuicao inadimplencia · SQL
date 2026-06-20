@@ -1,0 +1,22 @@
+-- 02 - DISTRIBUIÇÃO GERAL DE INADIMPLÊNCIA
+-- =====================================================================
+-- Objetivo: entender a proporção de clientes adimplentes (0) e
+-- inadimplentes (1) em toda a base.
+-- A função de janela SUM(...) OVER() permite calcular o total geral
+-- de registros mesmo após o GROUP BY, possibilitando o cálculo do
+-- percentual de cada grupo em relação ao total.
+--
+-- ROUND(..., 2) arredonda o percentual para 2 casas decimais.
+-- =====================================================================
+
+SELECT
+  loan_status,
+  COUNT(*) AS quantidade,
+  ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER(), 2) AS percentual
+FROM `analise-credito.credito_risco.emprestimos`
+GROUP BY loan_status
+ORDER BY quantidade DESC;
+
+-- Resultado obtido:
+-- loan_status = 0 (adimplente)   -> 25.473 registros (78,18%)
+-- loan_status = 1 (inadimplente) ->  7.108 registros (21,82%)
