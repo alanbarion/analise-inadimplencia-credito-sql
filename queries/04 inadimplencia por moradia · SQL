@@ -1,0 +1,18 @@
+-- 04 - INADIMPLÊNCIA POR TIPO DE MORADIA
+-- =====================================================================
+-- Objetivo: avaliar se o tipo de moradia do cliente (aluguel, próprio,
+-- financiado, outro) está relacionado à inadimplência.
+-- =====================================================================
+
+SELECT
+  person_home_ownership,
+  COUNT(*) AS total,
+  SUM(loan_status) AS inadimplentes
+FROM `analise-credito.credito_risco.emprestimos`
+GROUP BY person_home_ownership
+ORDER BY inadimplentes DESC;
+
+-- Principais achados:
+-- Clientes que moram de aluguel (RENT) concentram a maior parte
+-- absoluta dos inadimplentes (5.192), enquanto clientes com imóvel
+-- próprio (OWN) apresentam inadimplência bem mais baixa.
