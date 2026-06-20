@@ -1,0 +1,21 @@
+-- 03 - INADIMPLÊNCIA POR FINALIDADE/TIPO DO EMPRÉSTIMO
+-- =====================================================================
+-- Objetivo: identificar quais finalidades de crédito (loan_intent)
+-- concentram mais casos de inadimplência.
+--
+-- SUM(loan_status) funciona como contador de inadimplentes, já que
+-- loan_status é 0 (adimplente) ou 1 (inadimplente) — somar a coluna
+-- equivale a contar quantos registros têm valor 1.
+-- =====================================================================
+
+SELECT
+  loan_intent,
+  COUNT(*) AS total,
+  SUM(loan_status) AS inadimplentes
+FROM `analise-credito.credito_risco.emprestimos`
+GROUP BY loan_intent
+ORDER BY inadimplentes DESC;
+
+-- Principais achados:
+-- MEDICAL e DEBTCONSOLIDATION concentram as maiores taxas de
+-- inadimplência absoluta, refletindo situações de pressão financeira.
