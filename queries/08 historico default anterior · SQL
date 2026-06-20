@@ -1,0 +1,20 @@
+-- 08 - HISTÓRICO DE DEFAULT ANTERIOR
+-- =====================================================================
+-- Objetivo: avaliar se clientes que já tiveram um default registrado
+-- no bureau de crédito (cb_person_default_on_file = True) têm maior
+-- propensão a ficar inadimplentes novamente.
+-- =====================================================================
+
+SELECT
+  cb_person_default_on_file,
+  COUNT(*) AS total,
+  SUM(loan_status) AS inadimplentes
+FROM `analise-credito.credito_risco.emprestimos`
+GROUP BY cb_person_default_on_file
+ORDER BY inadimplentes DESC;
+
+-- Principais achados:
+-- Sem histórico de default: 4.936 inadimplentes em 26.836 (~18%)
+-- Com histórico de default:  2.172 inadimplentes em  5.745 (~38%)
+-- Clientes com histórico de calote têm aproximadamente o dobro de
+-- chance de ficar inadimplentes novamente.
